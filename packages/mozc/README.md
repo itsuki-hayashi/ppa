@@ -27,19 +27,23 @@ source package.
 
 ## Resolute compatibility
 
-The imported build requires Bazel 7.7.1 or newer and the distribution Bazel
-rules for Python and package generation. Resolute offers `bazel-bootstrap`
-4.2.3 and has no candidates for `bazel-rules-pkg` or `bazel-rules-python` in the
-checked indexes. Backport the toolchain and rules as separate source packages
-before attempting a binary build. Keep Bazel’s repository downloads disabled.
+The imported build requires Bazel 7.7.1 or newer and the packaged Python and
+packaging rules. Resolute provides Bazel 4.2.3. The
+[cosmos-door/mozc test PPA](https://launchpad.net/~cosmos-door/+archive/ubuntu/mozc/+packages)
+publishes the required Bazel packages for Resolute.
 
-The packaging uses Resolute’s debhelper compat 13. Debian’s package split
-moves `/usr/lib/mozc/mozc_renderer` into `mozc-renderer`, with existing
-`Breaks` and `Replaces` covering the old Ubuntu `mozc-server`. IBus depends
-on the matching server version. The GNOME setup script retains Ubuntu’s
-append behavior. Ubuntu’s GTK renderer patches belong to the old GYP build.
-Test the Qt renderer used by the imported build before release. The pinned
-upstream IBus code already filters both Mod4 and Super.
+For local builds, use [`cosmos-door.preferences`](cosmos-door.preferences) in
+the build chroot alongside the Resolute PPA source. It admits only Bazel
+and its required Async Profiler packages from the PPA. An isolated APT
+simulation with this allowlist resolved all Mozc build dependencies and
+selected no Mozc binaries from the PPA. Keep Bazel’s repository downloads
+disabled during the build.
+
+Launchpad PPA dependency pinning acts on the entire archive. To enforce
+this same allowlist on Launchpad, use a dedicated toolchain PPA containing
+only the reviewed packages in the allowlist. Configure the Mozc PPA to
+depend on that toolchain archive.
+[Launchpad dependency pinning](https://blog.launchpad.net/general/introducing-ppa-dependency-pinning/)
 
 ## Verify and publish
 

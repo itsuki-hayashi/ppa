@@ -1,0 +1,7 @@
+Package: bazel-bootstrap bazel-bootstrap-data bazel-features bazel-platforms bazel-rules-cc bazel-rules-java bazel-rules-license bazel-rules-pkg bazel-rules-proto bazel-rules-python bazel-skylib async-profiler-java libasync-profiler-java libasync-profiler-jni
+Pin: release o=LP-PPA-cosmos-door-mozc
+Pin-Priority: 500
+
+Package: *
+Pin: release o=LP-PPA-cosmos-door-mozc
+Pin-Priority: -1

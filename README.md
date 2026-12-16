@@ -5,7 +5,7 @@ Each directory under `packages/` maintains one Debian source package.
 
 | Source package | Initial target | Status |
 | --- | --- | --- |
-| [Mozc](packages/mozc/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Binary build blocked on the Bazel toolchain. |
+| [Mozc](packages/mozc/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Offline binary build passed. |
 
 ## Build locally
 

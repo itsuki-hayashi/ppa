@@ -3,8 +3,9 @@ mozc (3.35.6354+ds1-0ubuntu0~26.04.1~ppa1) resolute; urgency=medium
   * Package upstream Mozc 3.35.6354 for the personal PPA, based on Debian
     experimental. This release includes upstream's IBus Super modifier fix.
   * Use Resolute's debhelper compatibility level and declare the minimum
-    Bazel version required by the Debian build.
+    Bazel version and Python rules required by the Debian build.
   * Preserve Ubuntu’s GNOME input source ordering when adding Mozc.
+  * Declare both optional IBus packages in one Suggests field.
 
  -- Itsuki Hayashi <2121340+itsuki-hayashi@users.noreply.github.com>  Wed, 16 Dec 2026 06:27:44 +0000
 

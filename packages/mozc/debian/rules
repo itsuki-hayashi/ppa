@@ -216,8 +216,3 @@ override_dh_fixperms-indep:
 override_dh_installemacsen:
 	dh_installemacsen --priority=50
 
-override_dh_builddeb:
-	if dpkg-vendor --is ubuntu; then \
-		sed -i 's/^Recommends/Suggests/' debian/ibus-mozc/DEBIAN/control; \
-	fi
-	dh_builddeb

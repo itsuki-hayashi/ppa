@@ -7,6 +7,7 @@ Build-Depends:
  architecture-is-64-bit,
  bazel-bootstrap (>= 7.7.1),
  bazel-rules-pkg,
+ bazel-rules-python,
  debhelper-compat (= 13),
  desktop-file-utils,
  dh-exec,
@@ -50,8 +51,7 @@ Depends:
  ibus (>= 1.5.4),
  mozc-data,
  mozc-server (= ${binary:Version})
-Recommends: mozc-utils-gui (= ${binary:Version})
-Suggests: mozc-renderer (= ${binary:Version})
+Suggests: mozc-utils-gui (= ${binary:Version}), mozc-renderer (= ${binary:Version})
 Description: Mozc engine for IBus - Client of the Mozc input method
  IBus is an Intelligent Input Bus. It is a new input framework for Linux OS.
  It provides full featured and user friendly input method user interface.
