@@ -1,0 +1,57 @@
+Mozc source package information
+
+- About patch system 
+
+  The source package uses "gbp pq" to manage all modifications to the
+  upstream source. Changes are stored in the source package as diffs
+  in debian/patches and applied during the build.
+
+  See /usr/share/doc/git-buildpackage/manual-html/index.html for a
+  detailed explanation.
+
+  Note that if you work on patch queues and export it, be sure to use
+  "gbp pq export --no-find-copies" not to break existing patches.
+  (without --no-find-copies, patch contains invalid "copy from"
+  entries)
+
+- Since Mozc 3.33.6133+ds1, Mozc package on debian has switched build
+  system from GYP to Bazel.
+
+  This has been a long-standing issue because there was no newer Bazel
+  on unstable.  With Bazel 7.7.1 on debian, finally migrated from GYP
+  to Bazel.
+
+  On the other hand, it took a considerable amount of effort to make
+  offline builds possible.  See debian/rules and debian/third_party/*
+  in details.
+
+- About src/third_party substitutions
+
+  Mozc doesn't bundle src/third_party for released archive.  Instead,
+  designed to fetch via network dynamically with Bazel.  This is
+  incompatible with Debian's packaging policy. Thus we need use system
+  library or patch for Mozc. Fcitx5 Mozc, Material Icons, Usage
+  dictionary and Zip code data are such things.
+
+  The patch files for Usage dictionary and Zip code data should be
+  updated periodically.
+
+- About patch files:
+
+  - fcitx5-mozc
+
+    Upstream of fcitx mozc is active, you can re-generate with:
+
+      git diff 96877d9b7a840a6d8c843bef04231dc46de17b4f..9976a30144455e23c80340e1dc55601bf632a5fe \
+        scripts src/unix/fcitx5 > 0001-Support-fcitx5.patch
+
+    Note that https://github.com/fcitx/fcitx-artwork is also used for icon
+    resources. The patch from fcitx/mozc doesn't contain scalable
+    icon resources, so regenerate SVG icons with inkscape. This is
+    because fcitx-artwork does not ship outlined SVG, thus it is not
+    reproducible artifacts.
+
+    NOTE: git binary diff was rejected as quilt patch, and
+    debian/source/include-binaries make it hard to track, so didn't used that way.
+
+ -- Kentaro Hayashi <kenhys@xdump.org>, Sun, 27 Sep 2026 10:18:30 +0900

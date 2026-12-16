@@ -1,0 +1,31 @@
+{
+  "upstream": {
+    "url": "https://github.com/google/mozc.git",
+    "tag": "3.35.6354",
+    "commit": "5dc3f9591a9fea1a718d2ffb1fe4b53f1cc74970"
+  },
+  "references": [
+    {
+      "series": "experimental",
+      "version": "3.35.6354+ds1-0.1~exp1",
+      "url": "https://deb.debian.org/debian/pool/main/m/mozc/mozc_3.35.6354+ds1-0.1~exp1.dsc",
+      "sha256": "9046aa1628b5b6fd6d2db4c5b3488ed0bb16166ddd9107e69b663dd5ecff38d9"
+    },
+    {
+      "series": "resolute",
+      "version": "2.29.5160.102+dfsg-1.4ubuntu5",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mozc/mozc_2.29.5160.102+dfsg-1.4ubuntu5.dsc",
+      "sha256": "6b28c596712b43f4f1ad290ac1ec4fd8e7fdc5ba61a4e242b864b7b7ecd5cbd0"
+    },
+    {
+      "series": "stonking",
+      "version": "2.29.5160.102+dfsg-1.4ubuntu6",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mozc/mozc_2.29.5160.102+dfsg-1.4ubuntu6.dsc",
+      "sha256": "310f89e101b0b8ccc4b81c3661d73ba0d1ddfaa348e479881835a4c016598dd5"
+    }
+  ],
+  "orig": {
+    "url": "https://deb.debian.org/debian/pool/main/m/mozc/mozc_3.35.6354+ds1.orig.tar.xz",
+    "sha256": "6c0a734c9a5ca7b7b656649cc5139725f9a3426a7ab5c4e4e5d9460ad89be0db"
+  }
+}

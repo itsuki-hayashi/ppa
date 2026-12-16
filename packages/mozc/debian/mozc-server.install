@@ -1,0 +1,2 @@
+src/bazel-bin/server/mozc_server usr/lib/mozc/
+debian/mozc-server.apparmor etc/apparmor.d/abstractions/mozc-server

@@ -1,0 +1,27 @@
+# debian/patches/0001-Support-fcitx5.patch
+mozc source: superfluous-file-pattern src/unix/fcitx5/*.cc [debian/copyright:49]
+mozc source: superfluous-file-pattern src/unix/fcitx5/*.h [debian/copyright:49]
+mozc source: superfluous-file-pattern src/unix/fcitx5/fcitx_key_event_handler.cc [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/fcitx_key_event_handler.h [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/fcitx_key_translator.cc [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/fcitx_key_translator.h [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/i18nwrapper.h [debian/copyright:68]
+mozc source: superfluous-file-pattern src/unix/fcitx5/mozc_engine.cc [debian/copyright:68]
+mozc source: superfluous-file-pattern src/unix/fcitx5/mozc_engine.h [debian/copyright:68]
+mozc source: superfluous-file-pattern src/unix/fcitx5/mozc_engine_factory.cc [debian/copyright:68]
+mozc source: superfluous-file-pattern src/unix/fcitx5/mozc_response_parser.cc [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/mozc_response_parser.h [debian/copyright:54]
+mozc source: superfluous-file-pattern src/unix/fcitx5/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml.in [debian/copyright:75]
+mozc source: superfluous-file-pattern src/unix/fcitx5/po/* [debian/copyright:75]
+mozc source: superfluous-file-pattern src/unix/fcitx5/surrounding_text_util.cc [debian/copyright:63]
+mozc source: superfluous-file-pattern src/unix/fcitx5/surrounding_text_util.h [debian/copyright:63]
+
+# debian/patches/0002-fcitx-artwork.patch
+mozc source: superfluous-file-pattern mozc/source/*.svg [debian/copyright:80]
+
+# debian/patches/0006-Add-usage_dict.txt.patch
+mozc source: superfluous-file-pattern src/third_party/ja_usage_dict/*
+
+# debian/patches/0007-Add-material-icons.patch
+mozc source: superfluous-file-pattern src/third_party/material_icon_*/file/*.png [debian/copyright:84]
+mozc source: superfluous-file-pattern src/third_party/material_icon_*/file/*.svg [debian/copyright:84]

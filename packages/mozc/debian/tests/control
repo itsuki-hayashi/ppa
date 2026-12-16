@@ -1,0 +1,5 @@
+Tests: linkage hardening
+# Allow hardening-check
+Depends: @, gcc, devscripts
+# It doesn't fullly pass blhc, so mark it superficial
+Restrictions: superficial

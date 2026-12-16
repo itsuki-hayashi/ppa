@@ -1,0 +1,26 @@
+From: Kentaro Hayashi <kenhys@gmail.com>
+Date: Thu, 24 Sep 2026 08:48:50 +0900
+Subject: fcitx5: add missing pkg-config fcitx5
+
+Description: Enable pkg-config explicitly for Fcitx5
+Forwarded: not-needed
+---
+ src/MODULE.bazel | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/MODULE.bazel b/src/MODULE.bazel
+index eb74e53..0ec26f7 100644
+--- a/src/MODULE.bazel
++++ b/src/MODULE.bazel
+@@ -395,3 +395,11 @@ http_archive(
+     sha256 = "3adc97d8e19e1168a6cdcb2fce759d0e9e613a9a3b630cc180aecfd56ae81eaf",
+     url = "https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/ken_all.zip",
+ )
++
++pkg_config_repository(
++    name = "fcitx5",
++    packages = [
++        "Fcitx5Core",
++        "Fcitx5Module",
++    ],
++)

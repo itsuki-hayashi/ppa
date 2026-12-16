@@ -1,0 +1,4 @@
+module(
+    name = "rules_swift",
+    version = "system",
+)

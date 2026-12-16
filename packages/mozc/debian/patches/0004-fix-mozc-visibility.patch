@@ -1,0 +1,70 @@
+From: Kentaro Hayashi <kenhys@gmail.com>
+Date: Sun, 5 Jul 2026 00:21:34 +0900
+Subject: mozc: fix //visibility:public
+
+Description: Bazel 7.7.1 rejects combined visibility with others.
+ https://bazel.build/versions/7.7.0/concepts/visibility
+ (May not be combined with any other specification.)
+ but it seems that Bazel 8.x or later, there is no such problem.
+Forwarded: not-needed
+---
+ src/client/BUILD.bazel   | 3 ---
+ src/renderer/BUILD.bazel | 3 ---
+ 2 files changed, 6 deletions(-)
+
+diff --git a/src/client/BUILD.bazel b/src/client/BUILD.bazel
+index 7c9a656..a226161 100644
+--- a/src/client/BUILD.bazel
++++ b/src/client/BUILD.bazel
+@@ -44,7 +44,6 @@ mozc_cc_library(
+         "//mac:__pkg__",
+         "//renderer:__subpackages__",
+         "//session:__pkg__",
+-        "//visibility:public",
+         "//win32:__subpackages__",
+     ],
+     deps = [
+@@ -74,7 +73,6 @@ mozc_cc_library(
+         "//mac:__pkg__",
+         "//session:__pkg__",
+         "//unix:__subpackages__",
+-        "//visibility:public",
+         "//win32:__subpackages__",
+     ],
+     deps = [
+@@ -144,7 +142,6 @@ mozc_cc_library(
+         "//mac:__pkg__",
+         "//session:__pkg__",
+         "//unix:__subpackages__",
+-        "//visibility:public",
+     ],
+     deps = [
+         ":client_interface",
+diff --git a/src/renderer/BUILD.bazel b/src/renderer/BUILD.bazel
+index c72908b..a413bb0 100644
+--- a/src/renderer/BUILD.bazel
++++ b/src/renderer/BUILD.bazel
+@@ -56,7 +56,6 @@ mozc_cc_library(
+         "//mac:__pkg__",
+         "//renderer:__subpackages__",
+         "//unix:__subpackages__",
+-        "//visibility:public",
+         "//win32:__subpackages__",
+     ],
+     deps = [
+@@ -196,7 +195,6 @@ mozc_cc_library(
+         "//mac:__pkg__",
+         "//renderer:__subpackages__",
+         "//unix:__subpackages__",
+-        "//visibility:public",
+     ],
+     deps = [
+         "//client:client_interface",
+@@ -210,7 +208,6 @@ mozc_cc_library(
+     hdrs = ["renderer_mock.h"],
+     visibility = [
+         "//unix:__subpackages__",
+-        "//visibility:public",
+     ],
+     deps = [
+         ":renderer_interface",

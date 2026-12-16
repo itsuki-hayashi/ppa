@@ -1,0 +1,259 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: mozc
+Source: https://github.com/google/mozc
+Files-Excluded:
+ src/gui/tool/mozc_tool.rc
+ src/renderer/win32/*
+ src/server/mozc_server.rc
+ src/win32/*
+Comment: The following files were removed because:
+ src/gui/tool/mozc_tool.rc: Windows resource file is not used for Debian
+ src/renderer/win32/*: These code are not used for Debian
+ src/server/mozc_server.rc: Windows resource file is not used for Debian
+ src/win32/*: These code are not used for Debian
+
+Files: *
+Copyright: 2010-2021, Google Inc.
+License: BSD-3-Clause
+
+Files: src/data/dictionary_oss/*
+Copyright: 2000-2003, Nara Institute of Science and Technology
+License: BSD-3-Clause-with-ICOT-term
+
+Files: src/data/dictionary_oss/BUILD.bazel
+       src/data/dictionary_oss/README.md
+       src/data/dictionary_oss/README.txt
+       src/data/dictionary_oss/*.tsv
+Copyright: 2010-2021, Google Inc.
+License: BSD-3-Clause
+
+Files: src/data/test/dictionary/*
+Copyright: 2010-2021, Google Inc.
+License: BSD-3-Clause
+
+Files: src/data/dictionary_oss/dictionary*.txt
+       src/data/test/dictionary/dictionary.txt
+Copyright: 2010-2021, Google Inc.; 2000-2003, Nara Institute of Science and Technology; Okinawa Dictionary contributors
+License: BSD-3-Clause and BSD-3-Clause-with-ICOT-term and public-domain
+Comment: These dictionary files combine Mozc entries with IPAdic and
+ Okinawa Dictionary data. The Okinawa Dictionary data is stated to be
+ public domain in src/data/dictionary_oss/README.txt.
+
+Files: src/data/test/stress_test/*
+Copyright: Natsume Soseki; Aozora Bunko volunteers
+License: public-domain
+Comment: The source text's copyright has expired. The file identifies
+ Aozora Bunko as its source and lists the volunteers who transcribed
+ and proofread it.
+
+Files: src/unix/fcitx5/*.cc
+       src/unix/fcitx5/*.h
+Copyright: 2012-2023, Weng Xuetian <wengxt@gmail.com>
+License: BSD-3-Clause
+
+Files: src/unix/fcitx5/fcitx_key_event_handler.cc
+       src/unix/fcitx5/fcitx_key_event_handler.h
+       src/unix/fcitx5/fcitx_key_translator.cc
+       src/unix/fcitx5/fcitx_key_translator.h
+       src/unix/fcitx5/mozc_response_parser.cc
+       src/unix/fcitx5/mozc_response_parser.h
+Copyright: 2010-2012, Google Inc.; 2012-2023, Weng Xuetian <wengxt@gmail.com>
+License: BSD-3-Clause
+
+Files: src/unix/fcitx5/surrounding_text_util.cc
+       src/unix/fcitx5/surrounding_text_util.h
+Copyright: 2010-2013, Google Inc.
+License: BSD-3-Clause
+
+Files: src/unix/fcitx5/i18nwrapper.h
+       src/unix/fcitx5/mozc_engine.cc
+       src/unix/fcitx5/mozc_engine.h
+       src/unix/fcitx5/mozc_engine_factory.cc
+Copyright: 2017-2020, CSSlayer
+License: LGPL-2+
+
+Files: src/unix/fcitx5/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml.in
+       src/unix/fcitx5/po/*
+Copyright: 2017, Fcitx contributors
+License: GPL-2+
+
+Files: mozc/source/*.svg
+Copyright: 2010-2018, Google Inc.; 2013-2014, marguerite <i@marguerite.su>
+License: BSD-3-Clause
+
+Files: src/third_party/material_icon_*/file/*.svg
+       src/third_party/material_icon_*/file/*.png
+Copyright: 2020, Google LLC
+License: Apache-2.0
+
+Files: src/third_party/ja_usage_dict/*
+Copyright: 2011, Hiroyuki Komatsu, Shoji Ogura, Tsuyoshi Horo
+License: BSD-2-Clause
+
+Files: debian/*
+Copyright: 2010-2022, Nobuhiro Iwamatsu <iwamatsu@debian.org>
+License: BSD-3-Clause
+
+Files: debian/patches/0001-Support-fcitx5.patch
+Copyright: 2012-2023, Weng Xuetian <wengxt@gmail.com>
+License: BSD-3-Clause and LGPL-2+
+
+Files: debian/patches/0006-Add-usage_dict.txt.patch
+Copyright: 2011, Hiroyuki Komatsu, Shoji Ogura, Tsuyoshi Horo
+License: BSD-2-Clause
+
+Files: debian/patches/0007-Add-material-icons.patch
+Copyright: 2020, Google LLC
+License: Apache-2.0
+
+Files: debian/patches/0008-Add-zip-code-data.patch
+Copyright: Japan Post Co., Ltd.
+License: CC0-1.0
+
+License: CC0-1.0
+ Japan Post Co., Ltd. does not assert any copyright.
+ You are free to distribute it.
+ No permission from Japan Post Co., Ltd. is required.
+ .
+ On Debian systems the full text of the CC0-1.0 license can be found in
+ /usr/share/common-licenses/CC0-1.0
+
+License: Apache-2.0
+ On Debian systems the full text of the Apache-2.0 license can be found in
+ /usr/share/common-licenses/Apache-2.0.
+
+License: GPL-2+
+ On Debian systems the full text of the GNU General Public License version 2
+ can be found in /usr/share/common-licenses/GPL-2. You may also use any later
+ version of the GNU General Public License.
+
+License: LGPL-2+
+ On Debian systems the full text of the LGPL license can be found in
+ /usr/share/common-licenses/LGPL-2.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without modification, are
+ permitted provided that the following conditions are met:
+ .
+ * Redistributions of source code must retain the above copyright notice, this list of
+   conditions and the following disclaimer.
+ .
+ * Redistributions in binary form must reproduce the above copyright notice, this list
+   of conditions and the following disclaimer in the documentation and/or other
+   materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+ THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of Google Inc. nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# See discussion in https://wiki.debian.org/IpadicLicense
+# about what ICOT-term means and DFSG compliant.
+License: BSD-3-Clause-with-ICOT-term
+ Copyright 2000, 2001, 2002, 2003 Nara Institute of Science
+ and Technology. All Rights Reserved.
+ .
+ Use, reproduction, and distribution of this software is permitted.
+ Any copy of this software, whether in its original form or modified,
+ must include both the above copyright notice and the following
+ paragraphs.
+ .
+ Nara Institute of Science and Technology (NAIST), the copyright
+ holders, disclaims all warranties with regard to this software,
+ including all implied warranties of merchantability and fitness, in no
+ event shall NAIST be liable for any special, indirect or consequential
+ damages or any damages whatsoever resulting from loss of use, data or
+ profits, whether in an action of contract, negligence or other tortuous
+ action, arising out of or in connection with the use or performance of
+ this software.
+ .
+ A large portion of the dictionary entries originate from ICOT Free
+ Software. The following conditions for ICOT Free Software apply to the
+ current dictionary as well.
+ .
+ Each User may also freely distribute the Program, whether in its
+ original form or modified, to any third party or parties, PROVIDED
+ that the provisions of Section 3 ("NO WARRANTY") will ALWAYS appear on,
+ or be attached to, the Program, which is distributed substantially in
+ the same form as set out herein and that such intended distribution,
+ if actually made, will neither violate or otherwise contravene any of
+ the laws and regulations of the countries having jurisdiction over
+ the User or the intended distribution itself.
+ .
+ NO WARRANTY
+ .
+ The program was produced on an experimental basis in the course of the
+ research and development conducted during the project and is provided
+ to users as so produced on an experimental basis. Accordingly, the
+ program is provided without any warranty whatsoever, whether express,
+ implied, statutory or otherwise. The term "warranty" used herein
+ includes, but is not limited to, any warranty of the quality,
+ performance, merchantability and fitness for a particular purpose of
+ the program and the nonexistence of any infringement or violation of
+ any right of any third party.
+ .
+ Each user of the program will agree and understand, and be deemed to
+ have agreed and understood, that there is no warranty whatsoever for
+ the program and, accordingly, the entire risk arising from or
+ otherwise connected with the program is assumed by the user.
+ .
+ Therefore, neither ICOT, the copyright holder, or any other
+ organization that participated in or was otherwise related to the
+ development of the program and their respective officials, directors,
+ officers and other employees shall be held liable for any and all
+ damages, including, without limitation, general, special, incidental
+ and consequential damages, arising out of or otherwise in connection
+ with the use or inability to use the program or any product, material
+ or result produced or otherwise obtained by using the program,
+ regardless of whether they have been advised of, or otherwise had
+ knowledge of, the possibility of such damages at any time during the
+ project or thereafter. Each user will be deemed to have agreed to the
+ foregoing by his or her commencement of use of the program. The term
+ "use" as used herein includes the use, modification, copying and
+ distribution of the program and the production of secondary products
+ from the program.
+ .
+ In the case where the program, whether in its original form or
+ modified, was distributed or delivered to or received by a user from
+ any person, organization or entity other than ICOT, unless it makes or
+ grants independently of ICOT any specific warranty to the user in
+ writing, such person, organization or entity will also be exempted
+ from and not be held liable to the user for any such damages as noted
+ above as far as the program is concerned.
+
+License: public-domain
+ The original text of the Aozora Bunko work in these files is in the
+ public domain because its copyright has expired. The Okinawa Dictionary
+ data included in the dictionary files is stated to be public domain in
+ src/data/dictionary_oss/README.txt.

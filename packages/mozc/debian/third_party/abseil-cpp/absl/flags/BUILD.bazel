@@ -1,0 +1,11 @@
+alias(
+    name = "flag",
+    actual = "//:absl_system",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "parse",
+    actual = "//:absl_system",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,19 @@
+#
+# Abstraction layer for third-party IM
+# (Keep it histrical reasons)
+#
+# e.g. uim-mozc read the following icons indirectly
+#      /usr/share/uim/pixmaps/mozc_tool_dictionary_tool.png
+#      => /usr/share/icons/mozc/ui-dictionary.png
+#      => /usr/share/icons/mozc/48x48/dictionary.png
+#
+usr/share/icons/mozc/48x48/alpha_full.png usr/share/icons/mozc/ui-alpha_full.png
+usr/share/icons/mozc/48x48/alpha_half.png usr/share/icons/mozc/ui-alpha_half.png
+usr/share/icons/mozc/48x48/direct.png usr/share/icons/mozc/ui-direct.png
+usr/share/icons/mozc/48x48/hiragana.png usr/share/icons/mozc/ui-hiragana.png
+usr/share/icons/mozc/48x48/katakana_full.png usr/share/icons/mozc/ui-katakana_full.png
+usr/share/icons/mozc/48x48/katakana_half.png usr/share/icons/mozc/ui-katakana_half.png
+# generated from google/material-design-icons
+usr/share/icons/mozc/48x48/dictionary.png usr/share/icons/mozc/ui-dictionary.png
+usr/share/icons/mozc/48x48/properties.png usr/share/icons/mozc/ui-properties.png
+usr/share/icons/mozc/48x48/tool.png usr/share/icons/mozc/ui-tool.png

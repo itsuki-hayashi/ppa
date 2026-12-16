@@ -1,0 +1,577 @@
+From: Kentaro Hayashi <kenhys@gmail.com>
+Date: Fri, 30 Oct 2026 17:32:35 +0900
+Subject: mozc: fix FTBFS
+
+Description: Improve implicit type conversions with
+ newer protobuf/abseil/C++ toolchain.
+Forwarded: not-needed
+---
+ src/base/protobuf_util.cc                              | 16 ++++++++++++++++
+ src/client/client.cc                                   | 12 ++++++------
+ src/client/user_dictionary/user_dictionary_importer.cc |  2 +-
+ src/client/user_dictionary/user_dictionary_importer.h  |  1 +
+ src/client/user_dictionary/user_dictionary_storage.cc  |  4 ++--
+ src/config/config_handler.cc                           |  2 +-
+ src/data_manager/data_manager.cc                       |  2 +-
+ src/data_manager/dataset_reader.cc                     |  6 +++---
+ src/data_manager/dataset_writer.cc                     |  4 ++--
+ src/dictionary/user_dictionary.h                       |  1 +
+ src/dictionary/user_dictionary_util.h                  |  1 +
+ src/engine/engine_converter.cc                         |  8 ++++----
+ src/engine/engine_output.cc                            |  8 ++++----
+ src/prediction/user_history_predictor.cc               | 16 ++++++++--------
+ src/renderer/qt/qt_server.cc                           |  2 +-
+ src/renderer/renderer_client.cc                        |  2 +-
+ src/renderer/renderer_server.cc                        |  2 +-
+ src/renderer/renderer_style_handler.cc                 |  2 +-
+ src/session/session.cc                                 |  4 ++--
+ src/session/session_handler.cc                         |  2 +-
+ src/session/session_server.cc                          |  4 ++--
+ src/unix/ibus/ibus_config.cc                           | 13 +++++++++++++
+ src/unix/ibus/mozc_engine.cc                           |  6 +++---
+ 23 files changed, 76 insertions(+), 44 deletions(-)
+
+diff --git a/src/base/protobuf_util.cc b/src/base/protobuf_util.cc
+index 2f95629..0818640 100644
+--- a/src/base/protobuf_util.cc
++++ b/src/base/protobuf_util.cc
+@@ -38,6 +38,7 @@
+ #include "absl/strings/string_view.h"
+ #include "base/protobuf/descriptor.h"
+ #include "base/protobuf/message.h"
++#include <google/protobuf/stubs/common.h>
+ 
+ namespace mozc {
+ namespace protobuf_util {
+@@ -77,9 +78,15 @@ void SanitizeMessageStrings(
+ 
+     // Sanitize a non-repeated string.
+     if (!field->is_repeated()) {
++#if defined(GOOGLE_PROTOBUF_VERSION) && GOOGLE_PROTOBUF_VERSION >= 5027000 // v27.0
+       protobuf::Reflection::ScratchSpace scratch;
+       const absl::string_view val =
+           reflection->GetStringView(message, field, scratch);
++#else
++      std::string scratch;
++      const absl::string_view val =
++          reflection->GetStringReference(message, field, &scratch);
++#endif
+       if (std::optional<std::string> new_val = sanitizer(val);
+           new_val.has_value()) {
+         reflection->SetString(&message, field, *std::move(new_val));
+@@ -89,10 +96,19 @@ void SanitizeMessageStrings(
+ 
+     // Sanitize repeated strings.
+     const int count = reflection->FieldSize(message, field);
++#if defined(GOOGLE_PROTOBUF_VERSION) && GOOGLE_PROTOBUF_VERSION >= 5027000 // v27.0
+     protobuf::Reflection::ScratchSpace scratch;
++#else
++    std::string scratch;
++#endif
+     for (int i = 0; i < count; ++i) {
++#if defined(GOOGLE_PROTOBUF_VERSION) && GOOGLE_PROTOBUF_VERSION >= 5027000 // v27.0
+       const absl::string_view val =
+           reflection->GetRepeatedStringView(message, field, i, scratch);
++#else
++      const absl::string_view val =
++          reflection->GetRepeatedStringReference(message, field, i, &scratch);
++#endif
+       if (std::optional<std::string> new_val = sanitizer(val);
+           new_val.has_value()) {
+         reflection->SetRepeatedString(&message, field, i, *std::move(new_val));
+diff --git a/src/client/client.cc b/src/client/client.cc
+index 18609c6..38e1a91 100644
+--- a/src/client/client.cc
++++ b/src/client/client.cc
+@@ -234,7 +234,7 @@ void Client::DumpHistorySnapshot(const absl::string_view filename,
+   output << "---- Start history snapshot for " << label << std::endl;
+   output << "Version " << Version::GetMozcVersion() << std::endl;
+   for (size_t i = 0; i < history_inputs_.size(); ++i) {
+-    output << absl::StrCat(history_inputs_[i]);
++    output << absl::StrCat(history_inputs_[i].ShortDebugString());
+   }
+   output << "---- End history snapshot for " << label << std::endl;
+ }
+@@ -250,7 +250,7 @@ void Client::PlaybackHistory() {
+   for (size_t i = 0; i < history_inputs_.size(); ++i) {
+     history_inputs_[i].set_id(id_);
+     if (!Call(history_inputs_[i], &output)) {
+-      LOG(ERROR) << "playback history failed: " << history_inputs_[i];
++      LOG(ERROR) << "playback history failed: " << history_inputs_[i].ShortDebugString();
+       break;
+     }
+   }
+@@ -621,7 +621,7 @@ bool Client::CallAndCheckVersion(const commands::Input& input,
+ }
+ 
+ bool Client::Call(const commands::Input& input, commands::Output* output) {
+-  MOZC_VLOG(2) << "commands::Input: " << std::endl << input;
++  MOZC_VLOG(2) << "commands::Input: " << std::endl << input.ShortDebugString();
+ 
+   // don't repeat Call() if the status is either
+   // SERVER_FATAL, SERVER_TIMEOUT, or SERVER_BROKEN_MESSAGE
+@@ -682,7 +682,7 @@ bool Client::Call(const commands::Input& input, commands::Output* output) {
+   }
+ 
+   if (!client->Call(request, &response_, timeout_)) {
+-    LOG(ERROR) << "Call failure" << input.DebugString();
++    LOG(ERROR) << "Call failure" << input.ShortDebugString();
+     if (client->GetLastIPCError() == IPC_TIMEOUT_ERROR) {
+       server_status_ = SERVER_TIMEOUT;
+     } else {
+@@ -694,7 +694,7 @@ bool Client::Call(const commands::Input& input, commands::Output* output) {
+ 
+   if (!output->ParseFromString(response_)) {
+     LOG(ERROR) << "Parse failure of the result of the request:"
+-               << input.DebugString();
++               << input.ShortDebugString();
+     server_status_ = SERVER_BROKEN_MESSAGE;
+     return false;
+   }
+@@ -705,7 +705,7 @@ bool Client::Call(const commands::Input& input, commands::Output* output) {
+          server_status_ == SERVER_UNKNOWN /* during StartServer() */)
+       << " " << server_status_;
+ 
+-  MOZC_VLOG(2) << "commands::Output: " << std::endl << *output;
++  MOZC_VLOG(2) << "commands::Output: " << std::endl << output->ShortDebugString();
+ 
+   return true;
+ }
+diff --git a/src/client/user_dictionary/user_dictionary_importer.cc b/src/client/user_dictionary/user_dictionary_importer.cc
+index c63f2de..0d24cd5 100644
+--- a/src/client/user_dictionary/user_dictionary_importer.cc
++++ b/src/client/user_dictionary/user_dictionary_importer.cc
+@@ -142,7 +142,7 @@ bool ConvertEntry(const RawEntry& from, UserDictionary::Entry* to) {
+ 
+   // Sets locale field.
+   if (!locale.empty()) {
+-    to->set_locale(locale);
++    to->set_locale(std::string(locale));
+   }
+ 
+   // Validation.
+diff --git a/src/client/user_dictionary/user_dictionary_importer.h b/src/client/user_dictionary/user_dictionary_importer.h
+index dc90a6b..6985a18 100644
+--- a/src/client/user_dictionary/user_dictionary_importer.h
++++ b/src/client/user_dictionary/user_dictionary_importer.h
+@@ -32,6 +32,7 @@
+ 
+ #include <string>
+ 
++#include "absl/status/status.h"
+ #include "absl/strings/string_view.h"
+ #include "protocol/user_dictionary_storage.pb.h"
+ 
+diff --git a/src/client/user_dictionary/user_dictionary_storage.cc b/src/client/user_dictionary/user_dictionary_storage.cc
+index 171dada..a6fa728 100644
+--- a/src/client/user_dictionary/user_dictionary_storage.cc
++++ b/src/client/user_dictionary/user_dictionary_storage.cc
+@@ -337,7 +337,7 @@ absl::StatusOr<uint64_t> UserDictionaryStorage::CreateDictionary(
+ 
+   const uint64_t new_dictionary_id = CreateNewDictionaryId();
+   dictionary->set_id(new_dictionary_id);
+-  dictionary->set_name(dictionary_name);
++  dictionary->set_name(std::string(dictionary_name));
+ 
+   return new_dictionary_id;
+ }
+@@ -359,7 +359,7 @@ absl::Status UserDictionaryStorage::RenameDictionary(
+     return status;
+   }
+ 
+-  dictionary->set_name(dictionary_name);
++  dictionary->set_name(std::string(dictionary_name));
+ 
+   return absl::OkStatus();
+ }
+diff --git a/src/config/config_handler.cc b/src/config/config_handler.cc
+index a5c2a8d..ca7a884 100644
+--- a/src/config/config_handler.cc
++++ b/src/config/config_handler.cc
+@@ -71,7 +71,7 @@ void AddCharacterFormRule(const absl::string_view group,
+                           const Config::CharacterForm conversion_form,
+                           Config* config) {
+   Config::CharacterFormRule* rule = config->add_character_form_rules();
+-  rule->set_group(group);
++  rule->set_group(std::string(group));
+   rule->set_preedit_character_form(preedit_form);
+   rule->set_conversion_character_form(conversion_form);
+ }
+diff --git a/src/data_manager/data_manager.cc b/src/data_manager/data_manager.cc
+index a909406..af864bf 100644
+--- a/src/data_manager/data_manager.cc
++++ b/src/data_manager/data_manager.cc
+@@ -240,7 +240,7 @@ absl::Status DataManager::InitFromReader(const DataSetReader& reader) {
+       return absl::NotFoundError("Cannot find a segmenter size info");
+     }
+     converter::SegmenterDataSizeInfo sizeinfo;
+-    if (!sizeinfo.ParseFromString(memblock)) {
++    if (!sizeinfo.ParseFromString(std::string(memblock))) {
+       return absl::DataLossError("Failed to parse SegmenterDataSizeInfo");
+     }
+     segmenter_compressed_lsize_ = sizeinfo.compressed_lsize();
+diff --git a/src/data_manager/dataset_reader.cc b/src/data_manager/dataset_reader.cc
+index 0b80204..9acc3b3 100644
+--- a/src/data_manager/dataset_reader.cc
++++ b/src/data_manager/dataset_reader.cc
+@@ -116,7 +116,7 @@ bool DataSetReader::Init(absl::string_view memblock, size_t magic_length) {
+   DataSetMetadata metadata;
+   const absl::string_view metadata_chunk =
+       absl::ClippedSubstr(memblock, metadata_offset, metadata_size);
+-  if (!metadata.ParseFromString(metadata_chunk)) {
++  if (!metadata.ParseFromString(std::string(metadata_chunk))) {
+     LOG(ERROR) << "Broken: Failed to parse metadata";
+     return false;
+   }
+@@ -126,14 +126,14 @@ bool DataSetReader::Init(absl::string_view memblock, size_t magic_length) {
+   for (int i = 0; i < metadata.entries_size(); ++i) {
+     const auto& e = metadata.entries(i);
+     if (e.offset() < prev_chunk_end || e.offset() >= metadata_offset) {
+-      LOG(ERROR) << "Broken: Offset is out of range: " << e
++      LOG(ERROR) << "Broken: Offset is out of range: " << e.ShortDebugString()
+                  << ", metadata offset = " << metadata_offset;
+       return false;
+     }
+     // Check the condition e.offset() + e.size() <= metadata_offset, i.e., data
+     // chunk must point to a block before metadata.
+     if (e.size() > metadata_offset || e.offset() > metadata_offset - e.size()) {
+-      LOG(ERROR) << "Broken: Size exceeds the metadata offset: " << e
++      LOG(ERROR) << "Broken: Size exceeds the metadata offset: " << e.ShortDebugString()
+                  << ", metadata offset = " << metadata_offset;
+       return false;
+     }
+diff --git a/src/data_manager/dataset_writer.cc b/src/data_manager/dataset_writer.cc
+index 87931f5..a2f3a00 100644
+--- a/src/data_manager/dataset_writer.cc
++++ b/src/data_manager/dataset_writer.cc
+@@ -59,7 +59,7 @@ void DataSetWriter::Add(absl::string_view name, int alignment,
+   CHECK(seen_names_.emplace(name).second) << name << " was already added";
+   AppendPadding(alignment);
+   DataSetMetadata::Entry* entry = metadata_.add_entries();
+-  entry->set_name(name);
++  entry->set_name(std::string(name));
+   entry->set_offset(image_.size());
+   entry->set_size(data.size());
+   image_.append(data.data(), data.size());
+@@ -86,7 +86,7 @@ void DataSetWriter::Finish(std::ostream* output) {
+ 
+   CHECK(output->write(image_.data(), image_.size()));
+   MOZC_VLOG(1) << "Wrote data set of " << image_.size() << " bytes:\n"
+-               << metadata_;
++               << metadata_.SerializeAsString();
+ }
+ 
+ void DataSetWriter::AppendPadding(int alignment) {
+diff --git a/src/dictionary/user_dictionary.h b/src/dictionary/user_dictionary.h
+index 05a89ae..8d73e43 100644
+--- a/src/dictionary/user_dictionary.h
++++ b/src/dictionary/user_dictionary.h
+@@ -31,6 +31,7 @@
+ #define MOZC_DICTIONARY_USER_DICTIONARY_H_
+ 
+ #include <atomic>
++#include <deque>
+ #include <cstdint>
+ #include <istream>
+ #include <memory>
+diff --git a/src/dictionary/user_dictionary_util.h b/src/dictionary/user_dictionary_util.h
+index 7dbfdd4..bfbaf8b 100644
+--- a/src/dictionary/user_dictionary_util.h
++++ b/src/dictionary/user_dictionary_util.h
+@@ -38,6 +38,7 @@
+ #include <memory>
+ #include <string>
+ 
++#include "absl/status/status.h"
+ #include "absl/strings/string_view.h"
+ #include "protocol/user_dictionary_storage.pb.h"
+ 
+diff --git a/src/engine/engine_converter.cc b/src/engine/engine_converter.cc
+index 0c322b8..c7671b9 100644
+--- a/src/engine/engine_converter.cc
++++ b/src/engine/engine_converter.cc
+@@ -1426,12 +1426,12 @@ void EngineConverter::UpdateResultTokens(const size_t index,
+                            absl::string_view functional_key,
+                            absl::string_view functional_value) {
+     commands::ResultToken* token1 = result_.add_tokens();
+-    token1->set_key(content_key);
+-    token1->set_value(content_value);
++    token1->set_key(std::string(content_key));
++    token1->set_value(std::string(content_value));
+     if (!functional_key.empty() || !functional_value.empty()) {
+       commands::ResultToken* token2 = result_.add_tokens();
+-      token2->set_key(functional_key);
+-      token2->set_value(functional_value);
++      token2->set_key(std::string(functional_key));
++      token2->set_value(std::string(functional_value));
+     }
+   };
+ 
+diff --git a/src/engine/engine_output.cc b/src/engine/engine_output.cc
+index da16cfa..b24a339 100644
+--- a/src/engine/engine_output.cc
++++ b/src/engine/engine_output.cc
+@@ -182,7 +182,7 @@ void FillCandidate(const Segment& segment, const Candidate& candidate,
+   DCHECK(segment.is_valid_index(candidate.id()));
+ 
+   if (candidate.HasSubcandidateList()) {
+-    candidate_proto->set_value(candidate.subcandidate_list().name());
++    candidate_proto->set_value(std::string(candidate.subcandidate_list().name()));
+     candidate_proto->set_id(candidate.subcandidate_list().focused_id());
+     return;
+   }
+@@ -337,7 +337,7 @@ void FillShortcuts(absl::string_view shortcuts,
+   for (size_t i = 0; i < num_loop; ++i) {
+     candidate_window_proto->mutable_candidate(i)
+         ->mutable_annotation()
+-        ->set_shortcut(shortcuts.substr(i, 1));
++        ->set_shortcut(std::string(shortcuts.substr(i, 1)));
+   }
+ }
+ 
+@@ -372,7 +372,7 @@ bool FillFooter(const commands::Category category,
+     // TODO(komatsu): Enable to localized the message.
+     constexpr absl::string_view kLabel = "Tabキーで選択";
+     // TODO(komatsu): Need to check if Tab is not changed to other key binding.
+-    footer->set_label(kLabel);
++    footer->set_label(std::string(kLabel));
+   } else {
+     // category is commands::PREDICTION or commands::CONVERSION.
+     footer->set_index_visible(true);
+@@ -398,7 +398,7 @@ bool FillFooter(const commands::Category category,
+               return "Ctrl+Delで履歴から削除";
+             }
+           }();
+-          footer->set_label(kDeleteInstruction);
++          footer->set_label(std::string(kDeleteInstruction));
+           show_build_number = false;
+         }
+         break;
+diff --git a/src/prediction/user_history_predictor.cc b/src/prediction/user_history_predictor.cc
+index a47839f..19ee99d 100644
+--- a/src/prediction/user_history_predictor.cc
++++ b/src/prediction/user_history_predictor.cc
+@@ -577,8 +577,8 @@ bool UserHistoryPredictor::AddHistoryEntry(absl::string_view key,
+     return false;
+   }
+ 
+-  entry->set_key(key);
+-  entry->set_value(value);
++  entry->set_key(std::string(key));
++  entry->set_value(std::string(value));
+   entry->set_removed(false);
+   entry->set_suggestion_freq(entry->suggestion_freq() + 1);
+ 
+@@ -2013,8 +2013,8 @@ void UserHistoryPredictor::Insert(
+     entry->Clear();
+   }
+ 
+-  entry->set_key(key);
+-  entry->set_value(value);
++  entry->set_key(std::string(key));
++  entry->set_value(std::string(value));
+   entry->set_removed(false);
+   entry->clear_attributes();
+   if (entry_flags != 0) {
+@@ -2026,7 +2026,7 @@ void UserHistoryPredictor::Insert(
+   if (description.empty()) {
+     entry->clear_description();
+   } else {
+-    entry->set_description(description);
++    entry->set_description(std::string(description));
+   }
+ 
+   MaybePopulateInnerSegmentBoundary(request, inner_segment_boundary, *entry);
+@@ -2042,7 +2042,7 @@ void UserHistoryPredictor::Insert(
+   }
+ 
+   MOZC_VLOG(2) << entry->key() << " " << entry->value()
+-               << " has been inserted: " << *entry;
++               << " has been inserted: " << entry->ShortDebugString();
+ }
+ 
+ void UserHistoryPredictor::MaybeRemoveUnselectedHistory(
+@@ -2875,8 +2875,8 @@ void UserHistoryPredictor::MaybeProcessPartialRevertEntry(
+ 
+       if (!ckey_prefix.empty() && !cvalue_prefix.empty()) {
+         Entry prefix_entry = committed_entry;
+-        prefix_entry.set_key(ckey_prefix);
+-        prefix_entry.set_value(cvalue_prefix);
++        prefix_entry.set_key(std::string(ckey_prefix));
++        prefix_entry.set_value(std::string(cvalue_prefix));
+         force_insert_entry(prefix_entry);
+         update_chain(key_begin, prefix_entry);
+       }
+diff --git a/src/renderer/qt/qt_server.cc b/src/renderer/qt/qt_server.cc
+index 39a21b6..3acf509 100644
+--- a/src/renderer/qt/qt_server.cc
++++ b/src/renderer/qt/qt_server.cc
+@@ -142,7 +142,7 @@ void QtServer::InitColorThemeWatcher() {
+ }
+ 
+ bool QtServer::ExecCommandInternal(const commands::RendererCommand& command) {
+-  MOZC_VLOG(2) << command;
++  MOZC_VLOG(2) << command.DebugString();
+ 
+   return renderer_.ExecCommand(command);
+ }
+diff --git a/src/renderer/renderer_client.cc b/src/renderer/renderer_client.cc
+index 74c4eba..97843bf 100644
+--- a/src/renderer/renderer_client.cc
++++ b/src/renderer/renderer_client.cc
+@@ -427,7 +427,7 @@ bool RendererClient::ExecCommand(const commands::RendererCommand& command) {
+     return true;
+   }
+ 
+-  MOZC_VLOG(2) << "Sending: " << command;
++  MOZC_VLOG(2) << "Sending: " << command.DebugString();
+ 
+   std::unique_ptr<IPCClientInterface> client(CreateIPCClient());
+ 
+diff --git a/src/renderer/renderer_server.cc b/src/renderer/renderer_server.cc
+index 600824c..2618a23 100644
+--- a/src/renderer/renderer_server.cc
++++ b/src/renderer/renderer_server.cc
+@@ -200,7 +200,7 @@ bool RendererServer::ExecCommandInternal(
+     return false;
+   }
+ 
+-  MOZC_VLOG(2) << command;
++  MOZC_VLOG(2) << command.DebugString();
+ 
+   // Check process info if update mode
+   if (command.type() == commands::RendererCommand::UPDATE) {
+diff --git a/src/renderer/renderer_style_handler.cc b/src/renderer/renderer_style_handler.cc
+index c0b6f3a..a3e8a00 100644
+--- a/src/renderer/renderer_style_handler.cc
++++ b/src/renderer/renderer_style_handler.cc
+@@ -62,7 +62,7 @@ RendererStyle RendererStyleHandler::GetRendererStyle(ColorTheme theme) {
+   const absl::string_view style_text_proto =
+       theme == ColorTheme::kDark ? kStyleDarkTextProto : kStyleTextProto;
+   RendererStyle style;
+-  CHECK(mozc::protobuf::TextFormat::ParseFromString(style_text_proto, &style));
++  CHECK(mozc::protobuf::TextFormat::ParseFromString(std::string(style_text_proto), &style));
+ 
+   if (!style.candidate_style().has_background_color()) {
+     SetRgbaColor(style.mutable_candidate_style()->mutable_background_color(),
+diff --git a/src/session/session.cc b/src/session/session.cc
+index 8186b0a..777cae9 100644
+--- a/src/session/session.cc
++++ b/src/session/session.cc
+@@ -403,7 +403,7 @@ bool Session::SendCommand(commands::Command* command) {
+       break;
+     }
+     default:
+-      LOG(WARNING) << "Unknown command" << *command;
++      LOG(WARNING) << "Unknown command" << command->ShortDebugString();
+       result = DoNothing(command);
+       break;
+   }
+@@ -1477,7 +1477,7 @@ absl::Time Session::last_command_time() const {
+ 
+ bool Session::InsertCharacter(commands::Command* command) {
+   if (!command->input().has_key()) {
+-    LOG(ERROR) << "No key event: " << command->input();
++    LOG(ERROR) << "No key event: " << command->input().ShortDebugString();
+     return false;
+   }
+ 
+diff --git a/src/session/session_handler.cc b/src/session/session_handler.cc
+index 73bdcb6..48f0140 100644
+--- a/src/session/session_handler.cc
++++ b/src/session/session_handler.cc
+@@ -462,7 +462,7 @@ bool SessionHandler::GetServerVersion(mozc::commands::Command* command) const {
+   commands::Output::VersionInfo* version_info =
+       command->mutable_output()->mutable_server_version();
+   version_info->set_mozc_version(Version::GetMozcVersion());
+-  version_info->set_data_version(engine_->GetDataVersion());
++  version_info->set_data_version(std::string(engine_->GetDataVersion()));
+   return true;
+ }
+ 
+diff --git a/src/session/session_server.cc b/src/session/session_server.cc
+index 8a50a0b..0f07454 100644
+--- a/src/session/session_server.cc
++++ b/src/session/session_server.cc
+@@ -91,7 +91,7 @@ bool SessionServer::Process(absl::string_view request, std::string* response) {
+   }
+ 
+   commands::Command command;
+-  if (!command.mutable_input()->ParseFromString(request)) {
++  if (!command.mutable_input()->ParseFromString(std::string(request))) {
+     LOG(WARNING) << "Invalid request";
+     response->clear();
+     return true;
+@@ -110,7 +110,7 @@ bool SessionServer::Process(absl::string_view request, std::string* response) {
+   }
+ 
+   // debug message
+-  MOZC_VLOG(2) << command;
++  MOZC_VLOG(2) << command.ShortDebugString();
+ 
+   return true;
+ }
+diff --git a/src/unix/ibus/ibus_config.cc b/src/unix/ibus/ibus_config.cc
+index 2ae02f1..fd36335 100644
+--- a/src/unix/ibus/ibus_config.cc
++++ b/src/unix/ibus/ibus_config.cc
+@@ -97,15 +97,28 @@ std::string NormalizeLayout(absl::string_view layout) {
+ }
+ 
+ bool ParseConfig(absl::string_view data, ibus::Config& config) {
++#if defined(GOOGLE_PROTOBUF_VERSION) && GOOGLE_PROTOBUF_VERSION >= 4022000 // v22.0
+   const bool success =
+       mozc::protobuf::TextFormat::ParseFromString(data, &config);
++#else
++  const bool success =
++      mozc::protobuf::TextFormat::ParseFromString(std::string(data), &config);
++#endif
+   if (!success) {
+     // Failed to parse the data, fallback to the default setting.
++#if defined(GOOGLE_PROTOBUF_VERSION) && GOOGLE_PROTOBUF_VERSION >= 4022000 // v22.0
+     if (!mozc::protobuf::TextFormat::ParseFromString(kIbusConfigTextProto,
+                                                      &config)) {
+       LOG(ERROR) << "Failed to parse the default config.";
+       return false;
+     };
++#else
++    if (!mozc::protobuf::TextFormat::ParseFromString(std::string(kIbusConfigTextProto),
++                                                     &config)) {
++      LOG(ERROR) << "Failed to parse the default config.";
++      return false;
++    };
++#endif
+   }
+ 
+   for (ibus::Engine& engine : *config.mutable_engines()) {
+diff --git a/src/unix/ibus/mozc_engine.cc b/src/unix/ibus/mozc_engine.cc
+index d21b0b8..84a6265 100644
+--- a/src/unix/ibus/mozc_engine.cc
++++ b/src/unix/ibus/mozc_engine.cc
+@@ -389,7 +389,7 @@ bool MozcEngine::ProcessKeyEvent(IbusEngineWrapper* engine, uint keyval,
+     return false;
+   }
+ 
+-  MOZC_VLOG(2) << key;
++  MOZC_VLOG(2) << key.ShortDebugString();
+   if (!property_handler_->IsActivated() && !client_->IsDirectModeCommand(key)) {
+     return false;
+   }
+@@ -409,7 +409,7 @@ bool MozcEngine::ProcessKeyEvent(IbusEngineWrapper* engine, uint keyval,
+     return false;
+   }
+ 
+-  MOZC_VLOG(2) << output;
++  MOZC_VLOG(2) << output.ShortDebugString();
+ 
+   UpdateAll(engine, output);
+ 
+@@ -538,7 +538,7 @@ void MozcEngine::SyncData(bool force) {
+ 
+ bool MozcEngine::LaunchTool(const commands::Output& output) const {
+   if (!client_->LaunchToolWithProtoBuf(output)) {
+-    MOZC_VLOG(2) << output << " Launch Failed";
++    MOZC_VLOG(2) << output.ShortDebugString() << " Launch Failed";
+     return false;
+   }
+ 

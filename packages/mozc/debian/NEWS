@@ -1,0 +1,18 @@
+mozc (3.33.6133+ds1-0.1) unstable; urgency=medium
+
+  * uim-mozc package was dropped from src:mozc.
+    As new implementation (uim-mozc-helper) was adopted
+    in uim upstream now.
+  * fcitx-mozc-data package was dropped.
+    As fcitx-mozc was removed, no need to keep it separate package. Icon
+    resources were merged into fcitx5-mozc.
+  * mozc_renderer was extracted into mozc-renderer package.
+    It is aimed to eliminate extra Qt dependency from mozc-server and
+    marked as Suggests: for ibus-mozc. If you want switch to
+    mozc_renderer, the simplest way is to install mozc-renderer and remove
+    ~/.config/mozc/ibus_config.textproto. When ibus was restarted,
+    configuration file is regenerated and enabled on GNOME by default.
+    Note that on non GNOME Wayland desktop, you need to edit it to enable
+    mozc_renderer by-hand.
+
+ -- Kentaro Hayashi <kenhys@xdump.org>  Sat, 26 Sep 2026 08:36:55 +0900

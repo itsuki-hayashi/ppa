@@ -1,0 +1,24 @@
+# icons (16x16 pixels), not used anymore but keep it for LowDPI
+src/data/images/unix/ui-*.png usr/share/icons/mozc/16x16/
+
+# icons (32x32 pixels)
+src/data/images/unix/ime_product_icon_opensource-32.png usr/share/icons/mozc/
+
+# icons (128x128 pixels)
+src/data/images/product_icon_32bpp-128.png usr/share/icons/mozc/
+
+# icons (48x48 pixels)
+src/data/images/unix/48x48/*.png usr/share/icons/mozc/48x48/
+
+# SVG icons
+src/data/images/*.svg usr/share/icons/mozc/
+
+# google/material-design-icons
+# icons (48x48 pixels)
+src/third_party/material_icon_dictionary_png/file/dictionary.png usr/share/icons/mozc/48x48/
+src/third_party/material_icon_properties_png/file/properties.png usr/share/icons/mozc/48x48/
+src/third_party/material_icon_tool_png/file/tool.png usr/share/icons/mozc/48x48/
+# SVG icons
+src/third_party/material_icon_dictionary_svg/file/dictionary.svg usr/share/icons/mozc/
+src/third_party/material_icon_properties_svg/file/properties.svg usr/share/icons/mozc/
+src/third_party/material_icon_tool_svg/file/tool.svg usr/share/icons/mozc/
