@@ -14,3 +14,5 @@ increase_timeout.diff
 disable-test-term-gettty.patch
 flaky-statusline-test.patch
 flaky-visual-block-test.patch
+clientserver-test-require-display.patch
+safestateagain-test-allow-coalesced-input.patch

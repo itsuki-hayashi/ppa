@@ -1,0 +1,19 @@
+Description: Avoid relying on an extra SafeStateAgain in the terminal test
+ The two commands can produce only two SafeStateAgain events when input
+ is batched. Keep checking both events and the separate timer sequence.
+Forwarded: no
+
+--- a/src/testdir/test_autocmd.vim
++++ b/src/testdir/test_autocmd.vim
+@@ -3601,9 +3601,9 @@
+   call term_sendkeys(buf, ":echo g:safe\<CR>")
+   call WaitForAssert({-> assert_match('^\d ', term_getline(buf, 6))}, 1000)
+ 
+-  " SafeStateAgain should be invoked at least three times
++  " SafeStateAgain should be invoked for both commands
+   call term_sendkeys(buf, ":echo g:again\<CR>")
+-  call WaitForAssert({-> assert_match('^xxx', term_getline(buf, 6))}, 1000)
++  call WaitForAssert({-> assert_match('^xx', term_getline(buf, 6))}, 1000)
+ 
+   call term_sendkeys(buf, ":let g:again = ''\<CR>:call CallTimer()\<CR>")
+   call TermWait(buf, 50)

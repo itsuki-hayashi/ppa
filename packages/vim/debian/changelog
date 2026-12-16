@@ -1,3 +1,16 @@
+vim (2:9.2.1531-0ubuntu0~26.04.1~ppa3) resolute; urgency=medium
+
+  * Stabilize the SafeStateAgain assertions when terminal input is batched.
+
+ -- Itsuki Hayashi <2121340+itsuki-hayashi@users.noreply.github.com>  Thu, 17 Dec 2026 01:08:55 +0900
+
+vim (2:9.2.1531-0ubuntu0~26.04.1~ppa2) resolute; urgency=medium
+
+  * Guard the client/server test's GUI transition on headless builders.
+    Keep the socket client/server assertions enabled.
+
+ -- Itsuki Hayashi <2121340+itsuki-hayashi@users.noreply.github.com>  Thu, 17 Dec 2026 00:05:12 +0900
+
 vim (2:9.2.1531-0ubuntu0~26.04.1~ppa1) resolute; urgency=medium
 
   * Package upstream Vim v9.2.1531 for Ubuntu 26.04 LTS.

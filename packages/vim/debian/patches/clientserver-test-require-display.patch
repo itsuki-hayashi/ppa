@@ -1,0 +1,17 @@
+Description: Run the client/server GUI transition only with a display
+ Launchpad build workers have no display server. In a GTK4 build the
+ socket server tests can run there, but switching the peer to the GUI
+ closes its connection when GTK cannot open a display.
+Forwarded: no
+Last-Update: 2026-12-17
+
+--- a/src/testdir/test_clientserver.vim
++++ b/src/testdir/test_clientserver.vim
+@@ -60,6 +60,7 @@
+   call assert_fails("let x=remote_expr('[], '2+2')", 'E116:')
+ 
+   if has('unix') && has('gui') && !has('gui_running')
++        \ && (!empty($DISPLAY) || !empty($WAYLAND_DISPLAY))
+     " Running in a terminal and the GUI is available: Tell the server to open
+     " the GUI and check that the remote command still works.
+     " Need to wait for the GUI to start up, otherwise the send hangs in trying
