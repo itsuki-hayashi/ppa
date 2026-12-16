@@ -1,0 +1,11 @@
+Test-Command: ./debian/tests/variants --version
+Depends: @
+Restrictions: superficial
+
+Test-Command: ./debian/tests/upstreamtest test_python3.res test_lua.res test_perl.res test_ruby.res
+Depends: vim-nox, python3, lua5.1, perl, ruby, make
+Features: test-name=language-bindings-tests
+Restrictions: needs-root, allow-stderr
+
+Test-Command: ./debian/tests/debversions
+Depends: vim, distro-info

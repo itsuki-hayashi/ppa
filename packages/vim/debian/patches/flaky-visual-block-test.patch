@@ -1,0 +1,16 @@
+Description: Skip Test_visual_block_hl_with_linebreak(), it is flaky on amd64v3
+Author: Simon Quigley <tsimonq2@debian.org>
+Origin: vendor
+Last-Update: 2026-05-05
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/src/testdir/test_listlbr_utf8.vim
++++ b/src/testdir/test_listlbr_utf8.vim
+@@ -386,6 +386,7 @@ func Test_visual_ends_before_showbreak()
+ endfunc
+ 
+ func Test_visual_block_hl_with_linebreak()
++  throw 'Skipped: flaky on amd64v3'
+   CheckScreendump
+ 
+   let lines =<< trim END

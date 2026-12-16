@@ -1,0 +1,16 @@
+debian/Support-sourcing-a-vimrc.tiny-when-Vim-is-invoked-as-vi.patch
+debian/Detect-the-rst-filetype-using-the-contents-of-the-file.patch
+debian/Add-recognition-of-more-LaTeX-commands-for-tex-filetype-d.patch
+patch-9.2.XXXX-tests-screendump-tests-fail-on-a-single-CP.patch
+Fix-test_xxd_color2-by-adding-WaitForAssert.patch
+debian/Document-Debian-s-decision-to-disable-modelines-by-defaul.patch
+ubuntu-grub-syntax.patch
+increase_timeout.diff
+0001-fix-flaky-terminal-mode-test.vim
+0002-disable-failing-tests-on-ppc64.patch
+0003-skip-test-failing-on-s390x-only.patch
+0004-skip-autocmd-test-failing-on-s390x-only.patch
+0005-skip-autocmd-test-failing-on-arm64.patch
+disable-test-term-gettty.patch
+flaky-statusline-test.patch
+flaky-visual-block-test.patch

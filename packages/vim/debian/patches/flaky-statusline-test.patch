@@ -1,0 +1,16 @@
+Description: Skip flaky Test_statusline_showcmd() test
+Author: Simon Quigley <tsimonq2@debian.org>
+Origin: vendor
+Last-Update: 2026-05-05
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/src/testdir/test_statusline.vim
++++ b/src/testdir/test_statusline.vim
+@@ -583,6 +583,7 @@ func Test_statusline_highlight_truncate(
+ endfunc
+ 
+ func Test_statusline_showcmd()
++  throw 'Skipped: flaky test'
+   CheckScreendump
+ 
+   let lines =<< trim END

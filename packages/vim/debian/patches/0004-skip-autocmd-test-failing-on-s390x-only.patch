@@ -1,0 +1,17 @@
+Description: skip flaky test on s390x
+Author: Hlib Korzhynskyy <hlib.korzhynskyy@canonical.com>
+Forwarded: not-needed
+Last-Update: 2025-12-05
+--- a/src/testdir/test_autocmd.vim
++++ b/src/testdir/test_autocmd.vim
+@@ -3424,8 +3424,8 @@ func Test_autocmd_in_try_block()
+ endfunc
+ 
+ func Test_autocmd_SafeState()
+-  if system("uname -m") == "ppc64le\n"
+-    throw 'Skipped: flaky test on ppc64le'
++  if system("uname -m") == "ppc64le\n" || system("uname -m") == "s390x\n"
++    throw 'Skipped: flaky test on ppc64le and s390x'
+   endif
+   CheckRunVimInTerminal
+ 

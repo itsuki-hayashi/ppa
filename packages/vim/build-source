@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+
+package=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+work="$package/../../.work/vim"
+mkdir -p "$work/downloads" "$work/builds"
+work=$(CDPATH='' cd -- "$work" && pwd)
+
+metadata() {
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["upstream"][sys.argv[1]])' "$1" \
+        < "$package/sources.lock"
+}
+
+upstream=$(metadata version)
+url=$(metadata url)
+sha256=$(metadata sha256)
+version=$(cd "$package" && dpkg-parsechangelog -SVersion)
+source_version=${version#*:}
+case "$source_version" in
+    "$upstream"-*) ;;
+    *) printf '%s\n' "Changelog version $version does not match locked Vim $upstream" >&2; exit 1 ;;
+esac
+
+orig="vim_${upstream}.orig.tar.gz"
+archive="$work/downloads/$orig"
+verify() {
+    printf '%s  %s\n' "$sha256" "$1" | sha256sum --check --status
+}
+
+if [ ! -f "$archive" ]; then
+    download=$(mktemp "$work/downloads/$orig.XXXXXXXX")
+    trap 'rm -f -- "$download"' EXIT
+    curl --fail --location --silent --show-error "$url" --output "$download"
+    verify "$download"
+    mv -- "$download" "$archive"
+fi
+if ! verify "$archive"; then
+    printf '%s\n' "Checksum mismatch for $archive" >&2
+    exit 1
+fi
+
+build=$(mktemp -d "$work/builds/$source_version.XXXXXXXX")
+ln -- "$archive" "$build/$orig"
+tar -xzf "$archive" -C "$build"
+cp -a "$package/debian" "$build/vim-$upstream/debian"
+(
+    cd "$build/vim-$upstream"
+    dpkg-buildpackage -S -nc -d -us -uc -sa >&2
+)
+printf '%s\n' "$build/vim_${source_version}_source.changes"

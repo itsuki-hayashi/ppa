@@ -1,0 +1,39 @@
+Description: skip flaky test on s390x
+Author: Lucas Kanashiro <kanashiro@ubuntu.com>
+Forwarded: not-needed
+Last-Update: 2025-12-05
+
+--- a/src/testdir/test_glob2regpat.vim
++++ b/src/testdir/test_glob2regpat.vim
+@@ -10,6 +10,9 @@
+ endfunc
+ 
+ func Test_glob2regpat_valid()
++  if system("uname -m") == "s390x\n"
++    throw 'Skipped: flaky test on s390x'
++  endif
+   call assert_equal('^foo\.', glob2regpat('foo.*'))
+   call assert_equal('^foo.$', 'foo?'->glob2regpat())
+   call assert_equal('\.vim$', glob2regpat('*.vim'))
+--- a/src/testdir/test_diffmode.vim
++++ b/src/testdir/test_diffmode.vim
+@@ -2210,6 +2210,9 @@
+ endfunc
+ 
+ func Test_diff_overlapped_diff_blocks_will_be_merged()
++  if system("uname -m") == "s390x\n"
++    throw 'Skipped: flaky test on s390x'
++  endif
+   CheckScreendump
+ 
+   let lines =<< trim END
+@@ -2921,6 +2924,9 @@
+ endfunc
+ 
+ func Test_linematch_diff_grouping()
++  if system("uname -m") == "s390x\n"
++    throw 'Skipped: flaky test on s390x'
++  endif
+   CheckScreendump
+   call delete('.Xdifile1.swp')
+   call delete('.Xdifile2.swp')

@@ -1,0 +1,20 @@
+Description: skip flaky Test_autocmd_SafeState test on arm64
+ The Test_autocmd_SafeState test is flaky on arm64 (aarch64), where the
+ screendump comparison intermittently fails. Skip it on arm64 as is
+ already done for ppc64le and s390x.
+Author: Kyle Kernick
+Forwarded: not-needed
+Last-Update: 2026-06-17
+--- a/src/testdir/test_autocmd.vim
++++ b/src/testdir/test_autocmd.vim
+@@ -3424,8 +3424,8 @@ func Test_autocmd_in_try_block()
+ endfunc
+ 
+ func Test_autocmd_SafeState()
+-  if system("uname -m") == "ppc64le\n" || system("uname -m") == "s390x\n"
+-    throw 'Skipped: flaky test on ppc64le and s390x'
++  if system("uname -m") == "ppc64le\n" || system("uname -m") == "s390x\n" || system("uname -m") == "aarch64\n"
++    throw 'Skipped: flaky test on ppc64le, s390x and arm64'
+   endif
+   CheckRunVimInTerminal
+ 

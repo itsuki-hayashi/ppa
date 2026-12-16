@@ -1,0 +1,118 @@
+{
+  "upstream": {
+    "repository": "https://github.com/vim/vim",
+    "tag": "v9.2.1531",
+    "tag_object": "66d33b7aabb493ce74351b30b24a37945c1f5f77",
+    "commit": "3db023a9e9228e86727348010959108cbf2dc9f7",
+    "version": "9.2.1531",
+    "url": "https://codeload.github.com/vim/vim/tar.gz/refs/tags/v9.2.1531",
+    "sha256": "a93adcab801e6bac708a237b25261d3272e86d5554099501d0ad7bb4f5fdf425"
+  },
+  "references": [
+    {
+      "suite": "unstable",
+      "version": "2:9.2.1479-1",
+      "signed_index": "https://deb.debian.org/debian/dists/unstable/InRelease",
+      "artifacts": [
+        {
+          "url": "https://deb.debian.org/debian/pool/main/v/vim/vim_9.2.1479-1.dsc",
+          "sha256": "850186c3ba4a4932919cbc3068a1bfa724e6c0bda89a4eae1c37887847502ab9"
+        },
+        {
+          "url": "https://deb.debian.org/debian/pool/main/v/vim/vim_9.2.1479.orig.tar.xz",
+          "sha256": "b35117abbb44648c5dca9d6a7253d3d651b53050b5e6d76367cef1730582ac9a"
+        },
+        {
+          "url": "https://deb.debian.org/debian/pool/main/v/vim/vim_9.2.1479-1.debian.tar.xz",
+          "sha256": "2c05777a7bd1b48dc409588b9337775ea3c0a6f29a496cdba37b1088e03a52c3"
+        }
+      ],
+      "upstream_tag": "v9.2.1479",
+      "upstream_commit": "65f4a119de8549d66ef1989a97204d857325a147"
+    },
+    {
+      "suite": "resolute",
+      "version": "2:9.1.2141-1ubuntu4",
+      "signed_index": "https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease",
+      "artifacts": [
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141.orig.tar.xz",
+          "sha256": "d4de759838a10f610ef4a121b84c6ed937f68cc0e15a9af6763904081aa78758"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.debian.tar.xz",
+          "sha256": "fedf5a6f963b06e6e2e1d3a57c83c46f3b9791d6c50f2fc03e3c2dc6b6acb8e9"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.dsc",
+          "sha256": "cf35f7985bc99ba566bf4fa848f80136b64c299345d48e04d54daa97b08efe81"
+        }
+      ],
+      "upstream_tag": "v9.1.2141",
+      "upstream_commit": "60e93b5de7b2ebdf39a84f6d19873ac4d4686a57"
+    },
+    {
+      "suite": "resolute-updates",
+      "version": "2:9.1.2141-1ubuntu4.10",
+      "signed_index": "https://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease",
+      "artifacts": [
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141.orig.tar.xz",
+          "sha256": "d4de759838a10f610ef4a121b84c6ed937f68cc0e15a9af6763904081aa78758"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.10.debian.tar.xz",
+          "sha256": "ca8aba06c7caba1c4de4ac512c95bb4b1390a22d995008dda7b8de81c2da5249"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.10.dsc",
+          "sha256": "beb8e5b2621b50731a6a69aa2d9521bdc82a6a30a29c8913754659caa44c078a"
+        }
+      ],
+      "upstream_tag": "v9.1.2141",
+      "upstream_commit": "60e93b5de7b2ebdf39a84f6d19873ac4d4686a57"
+    },
+    {
+      "suite": "resolute-security",
+      "version": "2:9.1.2141-1ubuntu4.9",
+      "signed_index": "https://security.ubuntu.com/ubuntu/dists/resolute-security/InRelease",
+      "artifacts": [
+        {
+          "url": "https://security.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141.orig.tar.xz",
+          "sha256": "d4de759838a10f610ef4a121b84c6ed937f68cc0e15a9af6763904081aa78758"
+        },
+        {
+          "url": "https://security.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.9.debian.tar.xz",
+          "sha256": "3aca452cb04c0f20e013c31772d83b1a73ab477e42acd4af1da69f4a6bbf7f76"
+        },
+        {
+          "url": "https://security.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141-1ubuntu4.9.dsc",
+          "sha256": "bafe581f5ce6b8b2f26ff8d9e1c3de16ed49ac653ce8cedc6ccd26ab3ac1bd7f"
+        }
+      ],
+      "upstream_tag": "v9.1.2141",
+      "upstream_commit": "60e93b5de7b2ebdf39a84f6d19873ac4d4686a57"
+    },
+    {
+      "suite": "stonking",
+      "version": "2:9.2.0858-1ubuntu2",
+      "signed_index": "https://archive.ubuntu.com/ubuntu/dists/stonking/InRelease",
+      "artifacts": [
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.2.0858.orig.tar.xz",
+          "sha512": "87b7ed40a03d3873b08beed98f7f038eaeae32063ed81f1479d291a974652c7124714ee6986d62f857922c15f4db126f4698bc0271e81380ed6a82431fd9f631"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.2.0858-1ubuntu2.debian.tar.xz",
+          "sha512": "331f488a521d91e2c0908076348d57c150831d0990d5ecb360e555c1fcdca57afd1951072eaecffde2eada0b3adcff4c0ff099ad816f98a0ff2bca0ce7d870cc"
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.2.0858-1ubuntu2.dsc",
+          "sha512": "f308c4948e887b3183b7247ef5055c09436c58189dc50ce3a7874d567e0bcf5c1699e29b4cc5fad7f156dc15f18c7b2c1895d982b1df8313bda089d13ba6dd61"
+        }
+      ],
+      "upstream_tag": "v9.2.0858",
+      "upstream_commit": "70da6c1a995601042a88f059523a3c95f31d39ac"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+Description: Disable some tests on ppc64el, arm64 and amd64
+ A few of the build time tests were running into an ENOMEM issue on ppc64el,
+ arm64 and sometimes on amd64.
+ All the errors seem to be caused by sodium_mlock() trying to lock more memory than available.
+ This patch skips the tests on ppc64el and a subset of them in arm64 and amd64 only.
+ .
+ Additionally, Test_autocmd_SafeState is skipped on ppc64le due to being flaky
+ (timing-related failures).
+Author: William 'jawn-smith' Wilson <jawn-smith@ubuntu.com>
+Author: Simon Quigley <tsimonq2@ubuntu.com>
+Author: Danilo Egea Gondolfo <danilo.egea.gondolfo@canonical.com>
+Author: Nadzeya Hutsko <nadzeya.hutsko@canonical.com>
+Last-Update: 2025-12-05
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/src/testdir/test_crypt.vim
++++ b/src/testdir/test_crypt.vim
+@@ -66,6 +66,9 @@
+ endfunc
+ 
+ func Test_crypt_zip()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   call Crypt_uncrypt('zip')
+ endfunc
+ 
+@@ -78,16 +81,25 @@
+ endfunc
+ 
+ func Test_crypt_sodium()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   call Crypt_uncrypt('xchacha20')
+ endfunc
+ 
+ func Test_crypt_sodium_v2()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   call Crypt_uncrypt('xchacha20v2')
+ endfunc
+ 
+ func Test_crypt_sodium_v2_startup()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   CheckRunVimInTerminal
+ 
+@@ -141,6 +153,9 @@
+ endfunc
+ 
+ func Test_uncrypt_zip()
++  if system("uname -m") == "ppc64le\n" || system("uname -m") == "aarch64\n"  || system("uname -m") == "x86_64\n"
++    throw 'Skipped: not enough memory on ppc64le and sometimes on arm64 and amd64'
++  endif
+   call Uncrypt_stable('zip', "VimCrypt~01!\u0006\u001clV'\u00de}Mg\u00a0\u00ea\u00a3V\u00a9\u00e7\u0007E#3\u008e2U\u00e9\u0097", "foofoo", ["1234567890", "aábbccddeëff"])
+ endfunc
+ 
+@@ -157,6 +172,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   let hex =<< trim END
+   00000000: 5669 6d43 7279 7074 7e30 3421 6b7d e607  vimCrypt~04!k}..
+@@ -175,6 +193,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20v2_custom()
++  if system("uname -m") == "ppc64le\n" || system("uname -m") == "aarch64\n" || system("uname -m") == "x86_64\n"
++    throw 'Skipped: not enough memory on ppc64le and sometimes on arm64 and amd64'
++  endif
+   CheckFeature sodium
+   " Test, reading xchacha20v2 with custom encryption parameters
+   let hex =<< trim END
+@@ -196,6 +217,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20v2()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   " Test, reading xchacha20v2
+   let hex =<< trim END
+@@ -219,6 +243,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20_invalid()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+ 
+   " load an invalid encrypted file and verify it can be decrypted with an
+@@ -240,6 +267,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20_2()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+ 
+   sp Xcrypt_sodium.txt
+@@ -269,6 +299,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20v2_2()
++  if system("uname -m") == "ppc64le\n" || system("uname -m") == "aarch64\n" || system("uname -m") == "x86_64\n"
++    throw 'Skipped: not enough memory on ppc64le and sometimes on arm64 and amd64'
++  endif
+   CheckFeature sodium
+ 
+   sp Xcrypt_sodium_v2.txt
+@@ -307,6 +340,9 @@
+ endfunc
+ 
+ func Test_uncrypt_xchacha20_3_persistent_undo()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+   CheckFeature persistent_undo
+ 
+@@ -417,6 +453,9 @@
+ endfunc
+ 
+ func Test_crypt_set_key_segfault()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   CheckFeature sodium
+ 
+   defer delete('Xtest2.txt')
+--- a/src/testdir/test_quickfix.vim
++++ b/src/testdir/test_quickfix.vim
+@@ -4300,7 +4300,9 @@
+ 
+ " The following test used to crash Vim
+ func Test_lvimgrep_crash()
+-  " this leaves a swapfile .test_quickfix.vim.swp around, why?
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: not enough memory on ppc64le'
++  endif
+   sv Xtest
+   augroup QF_Test
+     au!
+--- a/src/testdir/test_autocmd.vim
++++ b/src/testdir/test_autocmd.vim
+@@ -3384,6 +3384,9 @@
+ endfunc
+ 
+ func Test_autocmd_SafeState()
++  if system("uname -m") == "ppc64le\n"
++    throw 'Skipped: flaky test on ppc64le'
++  endif
+   CheckRunVimInTerminal
+ 
+   let lines =<< trim END
