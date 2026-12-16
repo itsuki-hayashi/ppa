@@ -1,0 +1,4 @@
+interface:
+  display_name: "Package an Ubuntu PPA release"
+  short_description: "Backport upstream releases for Ubuntu PPAs"
+  default_prompt: "Use $package-ubuntu-ppa to backport a newer upstream release for my Ubuntu PPA."

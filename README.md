@@ -7,6 +7,13 @@ Each directory under `packages/` maintains one Debian source package.
 | --- | --- | --- |
 | [Mozc](packages/mozc/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Offline binary build passed. |
 
+## Packaging with Codex
+
+Use [`$package-ubuntu-ppa`](.agents/skills/package-ubuntu-ppa/SKILL.md) when
+bringing a newer upstream release into the PPA. The skill covers baseline
+selection, Ubuntu patch reconciliation, offline builds, upgrade checks,
+and the Launchpad release workflow.
+
 ## Build locally
 
 Install the scaffolding tools on Ubuntu with
