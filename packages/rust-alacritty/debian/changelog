@@ -1,0 +1,201 @@
+rust-alacritty (0.17.0~ppa1-0ubuntu0~26.04.1) resolute; urgency=medium
+
+  * Backport the Alacritty 0.17.0 release to Ubuntu 26.04 LTS.
+  * Build the upstream workspace offline with its checksum-pinned Cargo
+    dependencies and retain Ubuntu's cargo-auditable metadata.
+  * Retain Debian's desktop integration and install alacritty-escapes(7).
+  * Declare the Wayland, X11 and OpenGL libraries loaded at runtime.
+
+ -- Itsuki Hayashi <2121340+itsuki-hayashi@users.noreply.github.com>  Thu, 17 Dec 2026 18:00:00 +0900
+
+rust-alacritty (0.17.0-2) unstable; urgency=medium
+
+  * Package alacritty 0.17.0 from crates.io using debcargo 2.8.4
+  * Replace manual removal of non-Debian dependencies with debcargo-generated
+    patch.
+  * Install alacritty-escapes man page
+  * Add info to long description about ncurses-term package for $TERM
+    recognition. (Closes: #1140650)
+
+ -- James McCoy <jamessan@debian.org>  Tue, 25 Aug 2026 22:40:40 -0400
+
+rust-alacritty (0.17.0-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.17.0 from crates.io using debcargo 2.8.4
+  * Rebase patches for the new upstream release.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 25 Aug 2026 11:02:33 +0200
+
+rust-alacritty (0.16.1-4) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.16.1 from crates.io using debcargo 2.8.3
+  * Add patch for png 0.18.
+
+ -- Peter Michael Green <plugwash@debian.org>  Tue, 23 Jun 2026 18:35:14 +0000
+
+rust-alacritty (0.16.1-3) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.16.1 from crates.io using debcargo 2.8.2
+  * Further relax dependencies on toml and toml_edit.
+
+ -- Peter Michael Green <plugwash@debian.org>  Tue, 28 Apr 2026 02:41:49 +0000
+
+rust-alacritty (0.16.1-2ubuntu1) resolute; urgency=medium
+
+  * d/{control,rules}: Enable cargo-auditable metadata. (LP: #2145317)
+
+ -- Petrichor Park <petrichor.park@canonical.com>  Mon, 23 Mar 2026 10:55:32 -0500
+
+rust-alacritty (0.16.1-2) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.16.1 from crates.io using debcargo 2.7.11
+  * Further relax toml_edit dependency to allow version 0.24.
+
+ -- Peter Michael Green <plugwash@debian.org>  Thu, 15 Jan 2026 19:59:28 +0000
+
+rust-alacritty (0.16.1-1) unstable; urgency=medium
+
+  * Package alacritty 0.16.1 from crates.io using debcargo 2.7.11
+  * Remove notify-8 patch, no longer needed
+  * Add xdg-2 patch to revert back to xdg 2.x APIs until rust-xdg is upgraded
+    to v3
+  * Add relax-toml patch to use either 0.8 or 0.9
+  * Add relax-toml-edit patch to use either 0.22 or 0.23
+
+ -- James McCoy <jamessan@debian.org>  Sat, 25 Oct 2025 23:22:55 -0400
+
+rust-alacritty (0.15.1-4) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.15.1 from crates.io using debcargo 2.7.10
+  * Add patch bumping notify to 8
+
+ -- Matthias Geiger <werdahias@debian.org>  Wed, 24 Sep 2025 19:27:03 +0200
+
+rust-alacritty (0.15.1-3) unstable; urgency=medium
+
+  * Package alacritty 0.15.1 from crates.io using debcargo 2.7.8
+  * Add ncurses-term to Depends to ensure terminfo definition is available.
+    (Closes: #1104282)
+
+ -- James McCoy <jamessan@debian.org>  Mon, 28 Apr 2025 06:57:59 -0400
+
+rust-alacritty (0.15.1-2) unstable; urgency=medium
+
+  * Package alacritty 0.15.1 from crates.io using debcargo 2.7.8
+  * Drop use of winit's wayland-dlopen feature
+  * Add Depends: libxkbcommon-x11-0 since the library is required, even though
+    it is dlopen()ed (Closes: #1083235)
+
+ -- James McCoy <jamessan@debian.org>  Sat, 12 Apr 2025 15:09:23 -0400
+
+rust-alacritty (0.15.1-1) unstable; urgency=medium
+
+  * Package alacritty 0.15.1 from crates.io using debcargo 2.7.7
+  * Build-Depend on pkgconf instead of pkg-config
+
+ -- James McCoy <jamessan@debian.org>  Fri, 21 Feb 2025 21:00:32 -0500
+
+rust-alacritty (0.13.2-4) unstable; urgency=medium
+
+  * Package alacritty 0.13.2 from crates.io using debcargo 2.7.6
+
+ -- James McCoy <jamessan@debian.org>  Sat, 04 Jan 2025 20:35:07 -0500
+
+rust-alacritty (0.13.2-3) experimental; urgency=medium
+
+  * Package alacritty 0.13.2 from crates.io using debcargo 2.7.6
+  * Bump crossfont to 0.8
+  * Remove debian/compat override since debcargo now uses debhelper-compat=13
+
+ -- James McCoy <jamessan@debian.org>  Thu, 02 Jan 2025 23:23:44 -0500
+
+rust-alacritty (0.13.2-2) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.13.2 from crates.io using debcargo 2.6.1
+
+ -- Peter Michael Green <plugwash@debian.org>  Tue, 11 Jun 2024 10:21:50 +0000
+
+rust-alacritty (0.13.2-1) experimental; urgency=medium
+
+  * Package alacritty 0.13.2 from crates.io using debcargo 2.6.1
+    + Closes: #1068606
+
+ -- James McCoy <jamessan@debian.org>  Wed, 10 Apr 2024 08:29:37 -0400
+
+rust-alacritty (0.13.1-1) experimental; urgency=medium
+
+  * Package alacritty 0.13.1 from crates.io using debcargo 2.6.1
+    + Config file format changed from YAML to TOML.  Run "alacritty migrate"
+      to update existing config files.
+    + Config option `background_opacity`, use `window.background_opacity`
+    + Config option `colors.search.bar`, use `colors.footer_bar` instead
+    + Config option `mouse.url`, use the `hints` config section
+    + Config options `mouse.double_click` and `mouse.triple_click`
+
+ -- James McCoy <jamessan@debian.org>  Mon, 22 Jan 2024 11:20:49 -0500
+
+rust-alacritty (0.12.2-2) unstable; urgency=medium
+
+  * Package alacritty 0.12.2 from crates.io using debcargo 2.6.0
+  * Upload to unstable
+
+ -- James McCoy <jamessan@debian.org>  Thu, 03 Aug 2023 20:52:19 -0400
+
+rust-alacritty (0.12.2-1) experimental; urgency=medium
+
+  * Package alacritty 0.12.2 from crates.io using debcargo 2.6.0
+    + Fix rendering when FreeType fonts have SVGs glyphs (Closes: #1039952)
+  * Drop backported patches
+    + Add--T-short-form-for---title.patch,
+      Fix-notify-doing-active-polling.patch, and bump-notify-dep.patch
+
+ -- James McCoy <jamessan@debian.org>  Wed, 26 Jul 2023 21:10:27 -0400
+
+rust-alacritty (0.11.0-5) unstable; urgency=medium
+
+  * Team upload.
+  * Package alacritty 0.11.0 from crates.io using debcargo 2.6.0
+  * Adjust dependency on dirs to allow 4.x and 5.x.
+  * Adjust dependency on serde-yaml to allow any 0.x version greater than 0.8,
+    this does carry some risk, but I think it's better than the alternatives.
+
+ -- Peter Michael Green <plugwash@debian.org>  Wed, 26 Jul 2023 01:01:02 +0000
+
+rust-alacritty (0.11.0-4) unstable; urgency=medium
+
+  * Package alacritty 0.11.0 from crates.io using debcargo 2.6.0
+  * Backport patch to stop performing active polling for config file changes.
+
+ -- James McCoy <jamessan@debian.org>  Thu, 02 Feb 2023 08:02:32 -0500
+
+rust-alacritty (0.11.0-3) unstable; urgency=medium
+
+  * Package alacritty 0.11.0 from crates.io using debcargo 2.6.0
+  * Install icon file under the correct name (Alacritty.svg, not
+    alacritty-term.svg).  (Closes: #1025826)
+  * Register as an x-terminal-emulator provider (Closes: #1025859)
+    + Backport patch from upstream to support -T switch
+    + Add Provides: x-terminal-emulator
+    + Add x-terminal-emulator alternative
+
+ -- James McCoy <jamessan@debian.org>  Sun, 11 Dec 2022 13:10:50 -0500
+
+rust-alacritty (0.11.0-2) unstable; urgency=medium
+
+  * Package alacritty 0.11.0 from crates.io using debcargo 2.6.0
+  * Add example config file to package
+
+ -- James McCoy <jamessan@debian.org>  Fri, 09 Dec 2022 09:18:54 -0500
+
+rust-alacritty (0.11.0-1) unstable; urgency=medium
+
+  * Package alacritty 0.11.0 from crates.io using debcargo 2.6.0
+    (Closes: #851639)
+
+ -- James McCoy <jamessan@debian.org>  Sun, 04 Dec 2022 20:09:21 -0500

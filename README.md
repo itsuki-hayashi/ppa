@@ -6,6 +6,7 @@ Each directory under `packages/` maintains one Debian source package.
 | Source package | Initial target | Status |
 | --- | --- | --- |
 | [Mozc](packages/mozc/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Offline binary build passed. |
+| [Alacritty](packages/rust-alacritty/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Offline binary build passed. |
 | [Vim](packages/vim/README.md) | Ubuntu 26.04 LTS (Resolute), amd64 | Unpublished. Includes a GTK4 variant. |
 
 ## Packaging with Codex
@@ -27,6 +28,7 @@ packages/mozc/fetch-references
 packages/mozc/prepare-source
 packages/mozc/build-source
 packages/vim/build-source
+packages/rust-alacritty/build-source
 ```
 
 Reference fetching is optional for a pinned build. The first preparation

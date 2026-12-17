@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+umask 022
+
+package=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+work="$package/../../.work/alacritty"
+mkdir -p "$work/downloads" "$work/builds"
+work=$(CDPATH='' cd -- "$work" && pwd)
+
+metadata() {
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["upstream"][sys.argv[1]])' "$1" \
+        < "$package/sources.lock"
+}
+
+check_hash() {
+    printf '%s  %s\n' "$1" "$2" | sha256sum --check --status || {
+        printf 'Checksum mismatch for %s\n' "$2" >&2
+        exit 1
+    }
+}
+
+source_version=$(cd "$package" && dpkg-parsechangelog -SVersion)
+orig_version=${source_version%-*}
+test "$orig_version" = "$(metadata source_upstream_version)"
+orig="rust-alacritty_${orig_version}.orig.tar.gz"
+component=$(metadata vendor_component)
+archive="$work/downloads/$orig"
+vendor_archive="$work/downloads/$component"
+build=$(mktemp -d "$work/builds/$source_version.XXXXXXXX")
+
+if [ ! -f "$archive" ]; then
+    curl --fail --location --silent --show-error "$(metadata url)" --output "$build/$orig"
+    check_hash "$(metadata sha256)" "$build/$orig"
+    mv -- "$build/$orig" "$archive"
+fi
+check_hash "$(metadata sha256)" "$archive"
+ln -- "$archive" "$build/$orig"
+mkdir "$build/source"
+tar -xzf "$archive" --strip-components=1 -C "$build/source"
+check_hash "$(metadata cargo_lock_sha256)" "$build/source/Cargo.lock"
+
+if [ ! -f "$vendor_archive" ]; then
+    mkdir "$build/cargo-home"
+    (
+        cd "$build/source"
+        CARGO_HOME="$build/cargo-home" cargo vendor --locked --versioned-dirs vendor >&2
+        python3 "$package/prune-vendor.py" vendor
+        LC_ALL=C tar --sort=name --format=gnu --mtime=@0 --owner=0 --group=0 \
+            --numeric-owner --mode=u+rwX,go+rX,go-w -cf - vendor |
+            xz -T1 -6 > "$build/$component"
+    )
+    check_hash "$(metadata vendor_sha256)" "$build/$component"
+    mv -- "$build/$component" "$vendor_archive"
+fi
+check_hash "$(metadata vendor_sha256)" "$vendor_archive"
+ln -- "$vendor_archive" "$build/$component"
+if [ ! -d "$build/source/vendor" ]; then
+    tar -xJf "$vendor_archive" -C "$build/source"
+fi
+cp -a "$package/debian" "$build/source/debian"
+(
+    cd "$build/source"
+    dpkg-buildpackage -S -nc -d -us -uc -sa >&2
+)
+printf '%s\n' "$build/rust-alacritty_${source_version}_source.changes"

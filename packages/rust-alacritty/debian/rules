@@ -1,0 +1,49 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/buildflags.mk
+
+export CARGO_HOME = $(CURDIR)/debian/cargo
+export CARGO_NET_OFFLINE = true
+export CARGO_PROFILE_RELEASE_DEBUG = 2
+export CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO = off
+export RUSTFLAGS = $(foreach flag,$(LDFLAGS),-C link-arg=$(flag)) --remap-path-prefix=$(CURDIR)=.
+
+%:
+	dh $@ --without autoreconf
+
+# Keep the bundled Cargo sources checksum-identical during the build.
+override_dh_update_autotools_config:
+
+override_dh_auto_configure:
+	mkdir -p $(CARGO_HOME)
+	sed 's|"vendor"|"$(CURDIR)/vendor"|' debian/cargo-config.toml > $(CARGO_HOME)/config.toml
+
+override_dh_auto_build:
+	cargo auditable build --frozen --release --package alacritty
+	python3 debian/vendor-notices.py > debian/vendor-notices
+
+override_dh_auto_test:
+	cargo test --frozen --workspace
+
+override_dh_auto_install:
+	install -Dm755 target/release/alacritty debian/alacritty/usr/bin/alacritty
+
+override_dh_auto_clean:
+	rm -rf target debian/cargo
+
+MANPAGES_SRC = $(wildcard extra/man/*.scd)
+MANPAGES = $(patsubst %.scd,%,$(MANPAGES_SRC))
+
+execute_before_dh_clean:
+	rm -f $(MANPAGES)
+
+$(MANPAGES): %: %.scd
+	scdoc < $< > $@
+
+execute_before_dh_installman:
+	$(MAKE) -f debian/rules $(MANPAGES)
+
+override_dh_install:
+	# Rename the logo so it aligns with the desktop file.
+	cp extra/logo/alacritty-term.svg extra/logo/Alacritty.svg
+	FISH_COMPDIR=$$(pkg-config --variable completionsdir fish) dh_install

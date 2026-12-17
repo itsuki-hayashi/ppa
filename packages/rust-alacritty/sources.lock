@@ -1,0 +1,67 @@
+{
+  "source": "rust-alacritty",
+  "target": {
+    "suite": "resolute",
+    "architecture": "amd64"
+  },
+  "upstream": {
+    "repository": "https://github.com/alacritty/alacritty",
+    "release": "https://github.com/alacritty/alacritty/releases/tag/v0.17.0",
+    "tag": "v0.17.0",
+    "tag_object": "dc946285396bd3e251b6942af7e9961b74f76bee",
+    "commit": "94e7c8874e526b1e67b349d9ba30ddf81669119e",
+    "version": "0.17.0",
+    "source_upstream_version": "0.17.0~ppa1",
+    "url": "https://codeload.github.com/alacritty/alacritty/tar.gz/94e7c8874e526b1e67b349d9ba30ddf81669119e",
+    "sha256": "421a04916670f46e07311d3bfc3c11b22546460b34c6a53033dcb5a4453eba97",
+    "cargo_lock_sha256": "ee2dbf3a278dcbb7f3ce1c0a32f0d21596a615cac99d3b26820003256cd874bd",
+    "vendor_registry": "https://index.crates.io/",
+    "vendor_generator": "Ubuntu cargo 1.93.1 vendor --locked --versioned-dirs, prune-vendor.py, GNU tar, xz -T1 -6",
+    "vendor_component": "rust-alacritty_0.17.0~ppa1.orig-vendor.tar.xz",
+    "vendor_sha256": "09ed8bf9ffed12af2808563710f929879965e11fc14c559a1a2e0a1d6d6e37b4"
+  },
+  "references": [
+    {
+      "suite": "sid",
+      "version": "0.17.0-2",
+      "signed_index": "https://deb.debian.org/debian/dists/sid/InRelease",
+      "upstream_tag": "v0.17.0",
+      "upstream_commit": "94e7c8874e526b1e67b349d9ba30ddf81669119e",
+      "artifacts": [
+        {
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-alacritty/rust-alacritty_0.17.0-2.dsc",
+          "sha256": "cbb123d350e45d4c54244d26f31b413f6abffa0db941cfa776fb6ced33d8b3c3"
+        },
+        {
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-alacritty/rust-alacritty_0.17.0.orig.tar.gz",
+          "sha256": "7071586605718f8b93d55e3057da6d0e863b9237a5fb7face7a72770d3dd02bd"
+        },
+        {
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-alacritty/rust-alacritty_0.17.0-2.debian.tar.xz",
+          "sha256": "89810824f5c3f5ce8caab0b8faffd3759548aa8ac7a4456007d46236bad87f8c"
+        }
+      ]
+    },
+    {
+      "suite": "resolute",
+      "version": "0.16.1-2ubuntu1",
+      "signed_index": "https://jp.archive.ubuntu.com/ubuntu/dists/resolute/InRelease",
+      "upstream_tag": "v0.16.1",
+      "upstream_commit": "42f49eebfd2ee1b164e773950d47e019f456e6b7",
+      "artifacts": [
+        {
+          "url": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/r/rust-alacritty/rust-alacritty_0.16.1-2ubuntu1.dsc",
+          "sha256": "1825f1343728105a0b0f427e1642a690d05fbcbe183315b8eb83a2bc05725020"
+        },
+        {
+          "url": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/r/rust-alacritty/rust-alacritty_0.16.1.orig.tar.gz",
+          "sha256": "9aa9dc19be24a1ad4137142caefb77d8e0fae777964bcf63206d613b026d6116"
+        },
+        {
+          "url": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/r/rust-alacritty/rust-alacritty_0.16.1-2ubuntu1.debian.tar.xz",
+          "sha256": "62fa9c77a4c87337f5a9188913cebb4c7428b0365cfda762e10a9079490bea8d"
+        }
+      ]
+    }
+  ]
+}

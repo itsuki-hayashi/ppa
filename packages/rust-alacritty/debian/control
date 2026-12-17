@@ -1,0 +1,46 @@
+Source: rust-alacritty
+Section: x11
+Priority: optional
+Maintainer: Itsuki Hayashi <2121340+itsuki-hayashi@users.noreply.github.com>
+XSBC-Original-Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
+Build-Depends: debhelper-compat (= 13),
+ dh-sequence-bash-completion,
+ fish-common,
+ pkgconf,
+ python3,
+ scdoc
+Build-Depends-Arch: cargo:native,
+ cargo-auditable:native,
+ rustc:native (>= 1.85),
+ libfontconfig-dev,
+ libfreetype-dev,
+ libwayland-dev,
+ libxcb-xfixes0-dev,
+ libxkbcommon-dev
+Standards-Version: 4.7.4
+Homepage: https://alacritty.org
+
+Package: alacritty
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+ libegl1,
+ libgl1,
+ libwayland-client0,
+ libwayland-egl1,
+ libx11-6,
+ libx11-xcb1,
+ libxcursor1,
+ libxi6,
+ libxkbcommon-x11-0,
+ ncurses-term
+Provides: x-terminal-emulator
+Description: Fast, cross-platform, OpenGL terminal emulator
+ Alacritty is a modern terminal emulator that comes with sensible defaults, but
+ allows for extensive configuration. By integrating with other applications,
+ rather than reimplementing their functionality, it manages to provide a
+ flexible set of features with high performance.
+ .
+ Install the ncurses-term package on remote systems for them to recognize the
+ alacritty $TERM value.
